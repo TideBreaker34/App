@@ -476,5 +476,19 @@
     "bun": "1.4.4",
     "node": "26.12.1",
     "npm": "11.20.0"
+  },
+  "allowScripts": {
+    "bun@1.4.4": true,
+    "workerd": true,
+    "esbuild": true,
+    "lefthook@2.1.9": true,
+    "@sentry/cli@3.3.0": true,
+    "@sentry/cli@2.58.5": true,
+    "@sentry/cli@3.8.1": true,
+    "@sentry/cli@2.58.6": true,
+    "file:../../modules/ExpensifyNitroUtils": true,
+    "protobufjs": true,
+    "@firebase/util": true,
+    "shellcheck": true
   }
 }

@@ -75,7 +75,7 @@ diff --git a/node_modules/@expensify/react-native-live-markdown/apple/MarkdownPa
 index 28d8ea0..7b14ced 100644
 --- a/node_modules/@expensify/react-native-live-markdown/apple/MarkdownParser.mm
 +++ b/node_modules/@expensify/react-native-live-markdown/apple/MarkdownParser.mm
-@@ -171,13 +171,13 @@ - (void)drainPendingWarmups
+@@ -171,13 +171,13 @@ static const NSUInteger kMarkdownParserCacheCapacity = 4;
        _pendingCompletion = nil;
      }
  
@@ -91,7 +91,7 @@ index 28d8ea0..7b14ced 100644
        completion();
      }
    }
-@@ -185,6 +185,14 @@ - (void)drainPendingWarmups
+@@ -185,6 +185,14 @@ static const NSUInteger kMarkdownParserCacheCapacity = 4;
  
  - (NSArray<MarkdownRange *> *)parse:(nonnull NSString *)text
                         withParserId:(nonnull NSNumber *)parserId
@@ -106,7 +106,7 @@ index 28d8ea0..7b14ced 100644
  {
    NSArray<MarkdownRange *> *cached = [self cachedRangesForText:text withParserId:parserId];
    if (cached != nil) {
-@@ -200,25 +208,29 @@ - (void)drainPendingWarmups
+@@ -200,25 +208,29 @@ static const NSUInteger kMarkdownParserCacheCapacity = 4;
    // Two threads may end up parsing the same text at the same time. That is
    // fine: they run one after the other and produce the same result.
    NSArray<MarkdownRange *> *markdownRanges = [self parseUncached:text withParserId:parserId];
@@ -760,6 +760,27 @@ index 935b055..cebb798 100644
  
    return (
      <MarkdownTextInputDecoratorViewNativeComponent
+diff --git a/node_modules/@expensify/react-native-live-markdown/src/MarkdownTextInput.web.tsx b/node_modules/@expensify/react-native-live-markdown/src/MarkdownTextInput.web.tsx
+index bcfa991..3122c6a 100644
+--- a/node_modules/@expensify/react-native-live-markdown/src/MarkdownTextInput.web.tsx
++++ b/node_modules/@expensify/react-native-live-markdown/src/MarkdownTextInput.web.tsx
+@@ -657,6 +657,16 @@ const MarkdownTextInput = React.forwardRef<MarkdownTextInput, MarkdownTextInputP
+         return;
+       }
+       e.preventDefault();
++
++      // When the user drags outside the browser window and releases the mouse button
++      // outside React's root, the mouseup event never reaches React's SelectEventPlugin,
++      // so onSelect never fires and contentSelection.current holds a stale {start, end}.
++      // Read the live DOM selection as a fallback and update the cache.
++      const liveSelection = getCurrentCursorPosition(divRef.current);
++      if (liveSelection && (contentSelection.current.start !== liveSelection.start || contentSelection.current.end !== liveSelection.end)) {
++        contentSelection.current = liveSelection;
++      }
++
+       const text = divRef.current?.value.substring(contentSelection.current.start, contentSelection.current.end);
+       e.clipboardData.setData('text/plain', text ?? '');
+     }, []);
 diff --git a/node_modules/@expensify/react-native-live-markdown/src/useParserId.ts b/node_modules/@expensify/react-native-live-markdown/src/useParserId.ts
 new file mode 100644
 index 0000000..966481c
