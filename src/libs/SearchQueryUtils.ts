@@ -380,7 +380,7 @@ const syntaxSpanRegex = new RegExp(`(^|\\s)(${syntaxKeyPattern})\\s*(${syntaxOpe
 const syntaxWithoutValueRegex = new RegExp(`^${syntaxKeyPattern}\\s*(?:${syntaxOperatorPattern})$`, 'i');
 
 function quoteSyntaxSpans(segment: string) {
-    return segment.replace(syntaxSpanRegex, (match: string, prefix: string) => {
+    return segment.replaceAll(syntaxSpanRegex, (match: string, prefix: string) => {
         const syntaxValue = match.slice(prefix.length).trim();
         const sanitizedSyntaxValue = sanitizeSearchValuePreservingEscapes(syntaxValue);
         return `${prefix}${sanitizedSyntaxValue.startsWith('"') ? sanitizedSyntaxValue : `"${sanitizedSyntaxValue}"`}`;

@@ -585,7 +585,7 @@ function BasePopoverMenu({
 
     const renderBackButtonItem = () => {
         const previousMenuItems = getPreviousSubMenu();
-        const previouslySelectedItem = previousMenuItems[enteredSubMenuIndexes[enteredSubMenuIndexes.length - 1]];
+        const previouslySelectedItem = previousMenuItems[enteredSubMenuIndexes.at(-1)];
         const hasBackButtonText = !!previouslySelectedItem?.backButtonText;
         const backButtonTitle = hasBackButtonText ? previouslySelectedItem?.backButtonText : previouslySelectedItem?.text;
 

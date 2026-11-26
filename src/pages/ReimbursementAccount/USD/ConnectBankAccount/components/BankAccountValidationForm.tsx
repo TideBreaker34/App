@@ -42,7 +42,7 @@ const AMOUNT_KEYS = [INPUT_IDS.AMOUNT1, INPUT_IDS.AMOUNT2, INPUT_IDS.AMOUNT3] as
 const filterInput = (amount: string, amountRegex?: RegExp, permittedDecimalSeparator?: string) => {
     let value = amount ? amount.toString().trim() : '';
     const regex = new RegExp(`^0+|([${permittedDecimalSeparator}]\\d*?)0+$`, 'g');
-    value = value.replace(regex, '$1');
+    value = value.replaceAll(regex, '$1');
     if (value === '' || Number.isNaN(Number(value)) || !Math.abs(Str.fromUSDToNumber(value, false)) || (amountRegex && !amountRegex.test(value))) {
         return '';
     }

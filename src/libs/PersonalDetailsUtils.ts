@@ -356,7 +356,7 @@ function getStreetLines(street = '') {
 function getCurrentAddress(privatePersonalDetails: OnyxEntry<PrivatePersonalDetails>): Address | undefined {
     const {addresses} = privatePersonalDetails ?? {};
     const currentAddress = addresses?.find((address) => address.current);
-    return currentAddress ?? addresses?.[addresses.length - 1];
+    return currentAddress ?? addresses.at(-1);
 }
 
 /**

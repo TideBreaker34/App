@@ -3810,7 +3810,7 @@ function removeLinksFromHtml(html: string, links: string[]): string {
     for (const link of links) {
         // We want to match the anchor tag of the link and replace the whole anchor tag with the text of the anchor tag
         const regex = new RegExp(`<(a)[^><]*href\\s*=\\s*(['"])(${Str.escapeForRegExp(link)})\\2(?:".*?"|'.*?'|[^'"><])*>([\\s\\S]*?)<\\/\\1>(?![^<]*(<\\/pre>|<\\/code>))`, 'g');
-        htmlCopy = htmlCopy.replace(regex, '$4');
+        htmlCopy = htmlCopy.replaceAll(regex, '$4');
     }
     return htmlCopy;
 }
